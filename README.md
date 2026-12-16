@@ -36,7 +36,7 @@ A HyperOS system launcher replacement for the **POCO X7 Pro (rodin)**.
 
 **IMPORTANT: Follow the installation order below.**
 
-### 1. NoMount — Meta Module
+### 1. NoMount — Meta Module — REQUIRED
 
 Install NoMount first:
 
