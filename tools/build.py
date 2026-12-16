@@ -221,7 +221,7 @@ def build_overlay(component, work):
     shutil.copytree(ROOT / "overlay", src, ignore=shutil.ignore_patterns("prebuilt"))
     config = src / "res" / "values" / "config.xml"
     config.write_text(config.read_text(encoding="utf-8").replace("@RECENTS_COMPONENT@", component),
-                      encoding="utf-8", newline="\n")
+                      encoding="utf-8", newline="")
 
     run(tools["aapt2"], "compile", "--dir", src / "res", "-o", work / "res.zip")
     run(tools["aapt2"], "link", "-I", tools["android.jar"], "--manifest", src / "AndroidManifest.xml",
@@ -264,7 +264,7 @@ def get_overlay(component, work, mode):
         PREBUILT_DIR.mkdir(exist_ok=True)
         shutil.copy2(apk, PREBUILT_APK)
         PREBUILT_INFO.write_text(json.dumps({"component": component, "sha256": sha256(PREBUILT_APK)}, indent=2) + "\n",
-                                 encoding="utf-8", newline="\n")
+                                 encoding="utf-8", newline="")
         print(f"- Updated {PREBUILT_APK.relative_to(ROOT).as_posix()} and overlay.json")
     return apk
 
@@ -328,19 +328,34 @@ def short_version(version_name):
 
 
 def write_module_prop(path, info, cert, details, theme_source):
-    """Fill in the template and append build details (extra keys are ignored by KernelSU / Magisk)."""
+    """Fill in the template and append build details."""
     launcher = short_version(info["versionName"])
     lines = []
+
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("version="):
-            line += f" (launcher {launcher}" + (f", {details['romBuild']})" if "romBuild" in details else ")")
+            line += f" (launcher {launcher})"
         lines.append(line.replace("@LAUNCHER_VERSION@", launcher))
-    lines += [f"launcherVersionName={info['versionName']}",
-              f"launcherVersionCode={info['versionCode']}",
-              f"launcherCert={cert}"]
-    lines += [f"{k}={details[k]}" for k in ("romBuild", "romRegion", "romDevice", "romAndroid", "romSdk") if k in details]
-    lines += [f"themeSource={theme_source}", f"builtAt={datetime.date.today().isoformat()}"]
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+    lines += [
+        f"launcherVersionName={info['versionName']}",
+        f"launcherVersionCode={info['versionCode']}",
+        f"launcherCert={cert}",
+    ]
+
+    lines += [
+        f"{k}={details[k]}"
+        for k in ("romBuild", "romRegion", "romDevice", "romAndroid", "romSdk")
+        if k in details
+    ]
+
+    lines += [
+        f"themeSource={theme_source}",
+        f"builtAt={datetime.date.today().isoformat()}",
+    ]
+
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
+
 
 
 def write_zip(stage, out):
@@ -409,7 +424,7 @@ def main():
     stage_app(apk, info, stage)
     perm = stage / PERM_XML
     perm.parent.mkdir(parents=True)
-    perm.write_text(apkinfo.privapp_xml(info), encoding="utf-8", newline="\n")
+    perm.write_text(apkinfo.privapp_xml(info), encoding="utf-8", newline="")
 
     mode = "update" if args.update_prebuilt_overlay else "rebuild" if args.rebuild_overlay else "auto"
     overlay_dir = stage / OVERLAY_DIR
