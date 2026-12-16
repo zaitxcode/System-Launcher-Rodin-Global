@@ -8,11 +8,32 @@ XIAOMI_OVERLAY=/product/overlay/MiuiHomeLauncherResOverlay.apk
 THEME=$MODPATH/system/product/media/theme
 POCO_DIR=$MODPATH/system/product/priv-app/MiLauncherGlobal
 POCO_PKG=com.mi.android.globallauncher
-MY_ID=poco_hyperos_launcher
+MY_ID=system_launcher_rodin_global
 
 prop() { sed -n "s/^$1=//p" "$MODPATH/module.prop" | head -n 1; }
 
 device=$(getprop ro.product.device)
+android=$(getprop ro.build.version.release)
+sdk=$(getprop ro.build.version.sdk)
+build=$(getprop ro.build.version.incremental)
+region=$(getprop ro.miui.build.region)
+hyperos=$(getprop ro.miui.ui.version.name)
+
+ui_print "- Checking device compatibility..."
+
+[ "$device" = "rodin" ] || abort "! Unsupported device: $device. POCO X7 Pro (rodin) only."
+[ "$android" = "17" ] || abort "! Android 17 required. Detected: $android"
+[ "$sdk" = "37" ] || abort "! Android SDK 37 required. Detected: $sdk"
+case "$build" in
+  OS4.0.*) ;;
+  *) abort "! HyperOS 4 required. Detected build: $build" ;;
+esac
+[ "$region" = "global" ] || abort "! Global ROM required. Detected region: $region"
+
+ui_print "- Device: POCO X7 Pro (rodin)"
+ui_print "- Android: $android (SDK $sdk)"
+ui_print "- HyperOS build: $build"
+ui_print "- Region: Global"
 ui_print "- Device: $device, API $API"
 ui_print "- Launcher: $(prop launcherVersionName)"
 

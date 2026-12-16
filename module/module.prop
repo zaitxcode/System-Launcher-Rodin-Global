@@ -1,6 +1,7 @@
-id=poco_hyperos_launcher
-name=HyperOS Launcher for POCO
-version=v1.2
-versionCode=120
-author=haoyu-UT
-description=Adds the HyperOS launcher (com.miui.home @LAUNCHER_VERSION@) as a system app and points Recents/gestures at it; optionally ships the China default theme. POCO Launcher is hidden meanwhile; disable or remove the module to get it back (with a fresh layout).
+id=system_launcher_rodin_global
+name=System Launcher Rodin Global
+version=v1.0
+versionCode=100
+author=Mohamed Zaitoon (ZaitXCode)
+description=HyperOS Global System Launcher for POCO X7 Pro (rodin). Supports HyperOS 4 Global and Android 17 only.
+updateJson=https://raw.githubusercontent.com/zaitxcode/System-Launcher-Rodin-Global/main/update.json

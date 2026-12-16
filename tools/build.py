@@ -424,10 +424,7 @@ def main():
                           if l.startswith("version="))
     write_module_prop(prop, info, cert, details, theme_source)
 
-    name = f"poco-hyperos-launcher-{module_version}-{short_version(info['versionName'])}"
-    if "romBuild" in details:
-        name += f"-{details['romBuild']}"
-    out = out_dir / f"{name}.zip"
+    out = out_dir / "system-launcher-rodin-global-v1.0.zip"
     write_zip(stage, out)
     print(f"- Wrote {out}")
 
