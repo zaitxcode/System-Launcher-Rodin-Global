@@ -160,10 +160,6 @@ All third-party projects belong to their respective developers.
 
 ## Updates
 
-Update information:
-
-https://raw.githubusercontent.com/zaitxcode/System-Launcher-Rodin-Global/main/update.json
-
 GitHub Releases:
 
 https://github.com/zaitxcode/System-Launcher-Rodin-Global/releases
