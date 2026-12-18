@@ -1,6 +1,6 @@
 {
-  "version": "v1.0",
-  "versionCode": 100,
-  "zipUrl": "https://github.com/zaitxcode/System-Launcher-Rodin-Global/releases/download/v1.0/system-launcher-rodin-global-v1.0.zip",
-  "changelog": "Initial release. POCO X7 Pro rodin, HyperOS 4 Global, Android 17."
+  "version": "v2.0",
+  "versionCode": 200,
+  "zipUrl": "https://github.com/zaitxcode/System-Launcher-Rodin-Global/releases/download/v2.0/system-launcher-rodin-global-v2.0.zip",
+  "changelog": "Enhanced v2.0: AGGRESSIVE POCO Launcher hiding (fixes black screen), bootloop protection (3-boot auto-recovery), early boot enforcement via post-fs-data.sh, dual enforcement (early + late), automatic rollback on failures. Built from China ROM OS4.0.4.0.XOJCNXM with launcher 8.01.02.9248. POCO X7 Pro rodin, HyperOS 4 Global, Android 17."
 }

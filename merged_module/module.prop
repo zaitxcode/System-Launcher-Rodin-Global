@@ -1,0 +1,17 @@
+id=system_launcher_rodin_global
+name=System Launcher Rodin Global Enhanced
+version=v2.0 (launcher 8.01.03.330)
+versionCode=200
+author=Mohamed Zaitoon (ZaitXCode) + KASHI
+description=HyperOS 4 Rust Launcher Mod (8.01.03.330) with native Dock, Soft Glass, Search, Icons, Widgets + HyperLauncherExt. AGGRESSIVE POCO hiding, bootloop protection & black screen fix. Supports POCO X7 Pro (rodin) HyperOS 4 Global Android 17.
+updateJson=https://raw.githubusercontent.com/zaitxcode/System-Launcher-Rodin-Global/main/update.json
+launcherVersionName=RELEASE-8.01.03.330-261102-11241730-R
+launcherVersionCode=80103330
+launcherCert=c9009d01ebf9f5d0302bc71b2fe9aa9a47a432bba17308a3111b75d7b2149025
+romBuild=OS4.0.4.0.XOJCNXM
+romRegion=global
+romDevice=rodin
+romAndroid=17
+romSdk=37
+themeSource=OS4.0.4.0.XOJCNXM (global)
+builtAt=2026-12-18

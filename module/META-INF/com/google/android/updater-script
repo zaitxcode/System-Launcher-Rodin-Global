@@ -1,1 +1,59 @@
-#MAGISK
+# Magisk/KernelSU/APatch module installer script
+# This module installs HyperOS System Launcher for POCO X7 Pro (rodin)
+
+ui_print("*********************************************************");
+ui_print("  System Launcher Rodin Global Enhanced v2.0");
+ui_print("  HyperOS 4 Global System Launcher for POCO X7 Pro");
+ui_print("  With Bootloop Protection & Permanent POCO Removal");
+ui_print("  Developer: Mohamed Zaitoon (ZaitXCode)");
+ui_print("*********************************************************");
+ui_print(" ");
+
+# Check device compatibility
+ui_print("- Checking device compatibility...");
+
+# Get device properties
+getprop("ro.product.device") == "rodin" || abort("! Unsupported device. POCO X7 Pro (rodin) only.");
+getprop("ro.build.version.release") == "17" || abort("! Android 17 required.");
+getprop("ro.build.version.sdk") == "37" || abort("! Android SDK 37 required.");
+getprop("ro.miui.build.region") == "global" || abort("! Global ROM required.");
+
+ui_print("- Device check passed: POCO X7 Pro (rodin), Android 17, HyperOS 4 Global");
+
+# Check for required files
+package_extract_file("system/product/priv-app/HyperOSLauncher/HyperOSLauncher.apk", "/tmp/HyperOSLauncher.apk");
+is_mounted("/product") || mount("/product");
+package_extract_file("system/product/etc/permissions/privapp-permissions-miuihome.xml", "/product/etc/permissions/privapp-permissions-miuihome.xml");
+set_perm(0, 0, 0644, "/product/etc/permissions/privapp-permissions-miuihome.xml");
+
+# Install launcher APK
+package_extract_dir("system/product/priv-app/HyperOSLauncher", "/product/priv-app/HyperOSLauncher");
+set_perm_recursive(0, 0, 0755, 0644, "/product/priv-app/HyperOSLauncher");
+
+# Install overlay if needed
+if (file_getprop("/product/overlay/MiuiHomeLauncherResOverlay.apk", "name") == "") {
+  ui_print("- Installing fallback Recents overlay...");
+  package_extract_dir("system/product/overlay/MiuiHomeRecentsOverlay", "/product/overlay/MiuiHomeRecentsOverlay");
+  set_perm_recursive(0, 0, 0755, 0644, "/product/overlay/MiuiHomeRecentsOverlay");
+} else {
+  ui_print("- Using ROM's native MiuiHomeLauncherResOverlay";
+}
+
+# Install system.prop
+package_extract_file("system.prop", "/product/system.prop");
+set_perm(0, 0, 0644, "/product/system.prop");
+
+# Install scripts
+package_extract_file("customize.sh", "/tmp/customize.sh");
+package_extract_file("service.sh", "/tmp/service.sh");
+package_extract_file("post-fs-data.sh", "/tmp/post-fs-data.sh");
+set_perm(0, 0, 0755, "/tmp/customize.sh");
+set_perm(0, 0, 0755, "/tmp/service.sh");
+set_perm(0, 0, 0755, "/tmp/post-fs-data.sh");
+
+ui_print(" ");
+ui_print("*********************************************************");
+ui_print("  Installation complete!");
+ui_print("  Reboot to apply changes.");
+ui_print("  Bootloop protection: Max 3 failed boots -> recovery mode");
+ui_print("*********************************************************");
