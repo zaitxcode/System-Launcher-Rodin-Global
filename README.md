@@ -86,22 +86,11 @@ Flash the following ZIP through your root manager:
 
 Reboot your device after installation.
 
-### 4. HyperOS Rust Launcher Mod — OPTIONAL
-
-For additional Dock Bar customization, install:
-
-https://gitlab.com/mods-center/HyperOS-Rust-Launcher-Mod
-
-This modification is optional and is not required for the system launcher to function.
-
-Follow its developer's installation instructions.
-
 ## Installation Order Summary
 
 1. NoMount — Meta Module.
 2. Apk Protection Patch — Required.
 3. System Launcher Rodin Global — Required.
-4. HyperOS Rust Launcher Mod — Optional (Dock Bar customization).
 
 ## Compatibility
 
@@ -222,7 +211,6 @@ The original project developer's contributions and MIT license are acknowledged.
 
 - NoMount: https://github.com/maxsteeel/nomount
 - Apk Protection Patch: https://gitlab.com/mods-center/Apk-Protection-Patch
-- HyperOS Rust Launcher Mod: https://gitlab.com/mods-center/HyperOS-Rust-Launcher-Mod
 
 All third-party projects belong to their respective developers.
 
